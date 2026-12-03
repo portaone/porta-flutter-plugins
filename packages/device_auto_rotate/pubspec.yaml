@@ -7,8 +7,8 @@ repository: https://github.com/portaone/porta-flutter-plugins/tree/main/packages
 issue_tracker: https://github.com/portaone/porta-flutter-plugins/issues?q=label%3Ap%3Adevice_auto_rotate
 
 environment:
-  sdk: ^3.8.0
-  flutter: ^3.19.0
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 flutter:
   plugin:

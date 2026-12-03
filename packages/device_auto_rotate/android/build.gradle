@@ -22,7 +22,8 @@ allprojects {
 }
 
 apply plugin: "com.android.library"
-apply plugin: "kotlin-android"
+// Kotlin comes from AGP 9 (built-in Kotlin); an app that turns it off
+// (android.builtInKotlin=false) has Flutter 3.44 or newer apply it.
 
 android {
     namespace = "com.webtrit.device_auto_rotate.device_auto_rotate"
