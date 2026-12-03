@@ -1,5 +1,8 @@
 import 'dart:async';
 
+// flutter/material is deprecated since Flutter 3.47 in favour of package:material_ui, which
+// needs Flutter 3.47; this workspace still builds on Flutter 3.35.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'package:device_auto_rotate/device_auto_rotate.dart';
