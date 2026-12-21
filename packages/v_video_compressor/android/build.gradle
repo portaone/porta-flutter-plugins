@@ -1,0 +1,76 @@
+group = "com.v_chat_sdk.v_video_compressor"
+version = "1.0-SNAPSHOT"
+
+buildscript {
+    ext.kotlin_version = "2.4.20"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:9.3.1")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: "com.android.library"
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+    }
+}
+
+android {
+    namespace = "com.v_chat_sdk.v_video_compressor"
+
+    compileSdk = 36
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        minSdk = 21
+    }
+
+    dependencies {
+        testImplementation("org.jetbrains.kotlin:kotlin-test")
+        testImplementation("org.mockito:mockito-core:5.0.0")
+        
+        // Media3 1.8 is the newest stable line that preserves API 21 support.
+        // All Media3 modules must use the same version.
+        def media3Version = "1.8.0"
+        implementation("androidx.media3:media3-transformer:$media3Version")
+        implementation("androidx.media3:media3-common:$media3Version")
+        implementation("androidx.media3:media3-effect:$media3Version")
+        implementation("androidx.media3:media3-muxer:$media3Version")
+        
+        // Essential Android dependencies
+        implementation("androidx.core:core-ktx:1.15.0")
+        
+        // Coroutines for async operations
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+
+            testLogging {
+               events "passed", "skipped", "failed", "standardOut", "standardError"
+               outputs.upToDateWhen {false}
+               showStandardStreams = true
+            }
+        }
+    }
+}
