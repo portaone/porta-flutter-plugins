@@ -9,6 +9,14 @@ PortaOne's open-source Flutter and Dart packages, published to [pub.dev](https:/
 | [flutter_webrtc_noise_suppression](packages/flutter_webrtc_noise_suppression) | [![pub package](https://img.shields.io/pub/v/flutter_webrtc_noise_suppression.svg)](https://pub.dev/packages/flutter_webrtc_noise_suppression) | Android, iOS | Noise suppression (RNNoise) of the voice an app sends through [flutter_webrtc](https://pub.dev/packages/flutter_webrtc) |
 | [device_auto_rotate](packages/device_auto_rotate) | not published yet | Android | Reads and watches the Android system auto-rotate setting; `true` on other platforms |
 
+## Forks
+
+Packages of others that PortaOne's apps need changed. A fork keeps the upstream package's name, is never published to pub.dev and is taken by a git dependency override. Its first commit is the upstream package as published, unchanged, so the history of its folder shows the fork's changes apart from upstream's code. A fork is not a member of the pub workspace: it keeps upstream's own lints and layout, and its README says how its checks are run.
+
+| Package | Fork of | Platforms | What it adds |
+|---|---|---|---|
+| [video_player_android](packages/video_player_android) | [video_player_android](https://pub.dev/packages/video_player_android) 2.13.0 | Android | The player's own cache: what a player reads by a URL is kept under a key the app gives, so one download plays the content and keeps it |
+
 ## Repository layout
 
 ```
